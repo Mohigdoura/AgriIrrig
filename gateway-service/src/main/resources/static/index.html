@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AgriIrrig · Irrigation des parcelles</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container wordmark">Agri<span>Irrig</span></div>
+    </header>
+
+    <main class="container">
+        <h1>Irrigation des parcelles</h1>
+        <div class="workspace">
+            <section class="panel" aria-labelledby="parcel-title">
+                <h2 id="parcel-title">Nouvelle parcelle</h2>
+                <form id="parcel-form">
+                    <label for="parcel-name">Nom de la parcelle</label>
+                    <input id="parcel-name" name="name" maxlength="100" required>
+
+                    <div class="paired-fields">
+                        <div>
+                            <label for="parcel-area">Superficie (ha)</label>
+                            <input id="parcel-area" name="areaHectares" type="number" min="0.0001"
+                                   max="99999999.9999" step="0.0001" required>
+                        </div>
+                        <div>
+                            <label for="parcel-crop">Code culture</label>
+                            <input id="parcel-crop" name="cropCode" list="crop-codes" maxlength="50" required
+                                   aria-describedby="crop-help">
+                            <datalist id="crop-codes">
+                                <option value="TOMATO">Tomate</option>
+                                <option value="WHEAT">Blé</option>
+                            </datalist>
+                        </div>
+                    </div>
+                    <p class="hint" id="crop-help">Codes de démonstration&nbsp;: TOMATO (tomate), WHEAT (blé).</p>
+
+                    <label for="parcel-location">Localisation</label>
+                    <input id="parcel-location" name="location" maxlength="200" required>
+
+                    <button id="save-parcel" type="submit" disabled>Créer la parcelle</button>
+                    <p class="feedback" id="parcel-status" role="status"></p>
+                </form>
+            </section>
+
+            <section class="panel" aria-labelledby="recommendation-title">
+                <h2 id="recommendation-title">Recommandation</h2>
+                <label for="parcel-select">Parcelle</label>
+                <select id="parcel-select" aria-describedby="parcel-details">
+                    <option value="">Choisir une parcelle</option>
+                </select>
+                <p id="parcel-details" class="hint">Créez une parcelle pour commencer.</p>
+                <button id="get-recommendation" type="button" disabled>Calculer la recommandation</button>
+                <p class="feedback" id="recommendation-status" role="status"></p>
+
+                <article id="result" class="result" aria-live="polite" hidden>
+                    <h3 id="result-decision"></h3>
+                    <p id="result-volume" class="result-volume"></p>
+                    <p id="result-explanation"></p>
+                </article>
+            </section>
+
+            <section class="panel history-panel" aria-labelledby="history-title">
+                <h2 id="history-title">Historique des recommandations</h2>
+                <p id="history-status" class="hint" role="status">Sélectionnez une parcelle pour voir son historique.</p>
+                <ol id="history" class="history"></ol>
+            </section>
+        </div>
+    </main>
+</body>
+</html>

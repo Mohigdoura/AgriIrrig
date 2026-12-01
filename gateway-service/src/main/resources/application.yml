@@ -1,0 +1,15 @@
+server:
+  port: 8083
+
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: parcels
+          uri: ${gateway.upstreams.parcel-base-url:http://localhost:8080}
+          predicates:
+            - Path=/api/parcels,/api/parcels/**
+        - id: recommendations
+          uri: ${gateway.upstreams.irrigation-base-url:http://localhost:8082}
+          predicates:
+            - Path=/api/recommendations,/api/recommendations/**

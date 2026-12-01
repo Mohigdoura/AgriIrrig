@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:tns="urn:agriirrig:crops:v1"
+           targetNamespace="urn:agriirrig:crops:v1"
+           elementFormDefault="qualified">
+
+    <xs:simpleType name="CropCode">
+        <xs:restriction base="xs:token">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="50"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:element name="GetCropRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="cropCode" type="tns:CropCode"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="GetCropResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="cropCode" type="tns:CropCode"/>
+                <xs:element name="name" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="GetWaterRequirementsRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="cropCode" type="tns:CropCode"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="GetWaterRequirementsResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="cropCode" type="tns:CropCode"/>
+                <xs:element name="dailyWaterRequirementMm" type="xs:decimal">
+                    <xs:annotation>
+                        <xs:documentation>Daily crop water requirement in millimeters per day.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>
